@@ -181,6 +181,8 @@ export async function POST(req: NextRequest) {
       p_shop_id: SHOP_ID,
       p_code: discount_code.trim().toUpperCase(),
       p_subtotal_cents: subtotal,
+      // Voor een code die maar 1x per klant mag (shop-dash migratie 134).
+      p_email: String(email ?? "").trim(),
     });
     const c = Array.isArray(couponRijen) ? couponRijen[0] : couponRijen;
     if (couponError) {
